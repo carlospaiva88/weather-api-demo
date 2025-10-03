@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  weather-api:
+    build: .
+    container_name: weather-api
+    ports:
+      - "8000:8000"
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1

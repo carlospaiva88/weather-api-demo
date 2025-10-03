@@ -1,0 +1,106 @@
+Api > https://api.ipma.pt
+
+https://api.ipma.pt/open-data/forecast/meteorology/cities/daily/
+
+https://api.ipma.pt/open-data/distrits-islands.json
+
+
+#TODO
+
+1. Web Scraping / API externa
+A aplicação deve recolher automaticamente os dados de previsão do tempo
+(temperatura, condições, etc.) para uma determinada localidade e dia, a partir do site
+do IPMA.
+
+2. REST API
+A aplicação deverá expor os dados recolhidos por meio de uma API RESTful,
+permitindo, por exemplo:
+○ Consultar a previsão para um determinado dia
+○ Filtrar por distrito e localidade
+
+3. Parâmetros Dinâmicos
+O utilizador deve poder escolher o distrito e a localidade via chamada à API, sem
+necessidade de alterar o código-fonte.
+
+● O projeto deve estar disponível num repositório público (ex: GitHub)
+● A estrutura do código deve ser clara e bem organizada
+● Inclui um README com:
+■ Instruções de instalação
+■ Como executar a aplicação
+■ Como utilizar a API (exemplos de chamadas)
+
+
+O objetivo deste exercício é desenvolver um projeto que recolha dados de previsão do
+tempo a partir do site do IPMA, especificamente da página
+https://www.ipma.pt/pt/otempo/prev.localidade.hora/.
+
+A ideia é criar uma aplicação que faça a extração desses dados e os disponibilize através
+de uma REST API simples, de forma a permitir a consulta da previsão do tempo por dia.
+
+É importante que o projeto permita alterar o distrito e a localidade dinamicamente, para que
+seja possível obter dados de diferentes zonas do país sem alterar o código.
+
+O projeto deve ser disponibilizado no GitHub, com uma estrutura organizada e uma
+explicação clara de como instalar, correr e utilizar a aplicação.
+
+Será um bónus se o projeto estiver em Docker, para facilitar a execução em qualquer
+ambiente.
+
+
+1 > passo eu busquei criar o endpoint para testar o ping.
+Depois que a conexao com a API estava ok, eu fiz uma busca com os dados raw.
+recebendo dados em json:
+
+ "owner": "IPMA",
+  "country": "PT",
+  "data": [
+    {
+      "precipitaProb": "0.0",
+      "tMin": "17.4",
+      "tMax": "29.6",
+      "predWindDir": "NW",
+      "idWeatherType": 1,
+      "classWindSpeed": 2,
+      "longitude": "-9.1286",
+      "forecastDate": "2025-10-02",
+      "latitude": "38.7660"
+    },.....]
+
+3 Passo > foi criada uma validacao dos dados fazendo uma modelagem com Pydantic
+http://127.0.0.1:8000/forecast/raw?localId=1110600
+
+{
+  "owner": "IPMA",
+  "country": "PT",
+  "data": [
+    {
+      "precipitaProb": "0.0",
+      "tMin": "17.4",
+      "tMax": "29.6",
+      "predWindDir": "NW",
+      "idWeatherType": 1,
+      "classWindSpeed": 2,
+      "longitude": "-9.1286",
+      "forecastDate": "2025-10-02",
+      "latitude": "38.7660"
+    },
+  ]}......
+
+4 Passo > o mapeamento foi criado, tranformando os dados json no modelo que eu defini anteriormente
+
+http://127.0.0.1:8000/forecast?localId=1110600
+
+{
+  "provider": "IPMA",
+  "localId": 1110600,
+  "updatedAt": "2025-10-02T15:31:02",
+  "forecast": [
+    {
+      "date": "2025-10-02",
+      "tMin": 17.4,
+      "tMax": 29.6,
+      "precipProb": 0,
+      "windDir": "NW",
+      "weatherType": 1,
+      "windClass": 2
+    },]} ......
